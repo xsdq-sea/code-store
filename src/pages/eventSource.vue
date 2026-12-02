@@ -11,12 +11,13 @@
 <script setup>
 import {useTemplateRef} from 'vue'
 
-const url = ref('http://localhost:3010/sse')
+const url = ref(import.meta.env.DEV ? 'http://localhost:3010/sse' : `${location.origin}/sse`)
 const dataList = reactive([])
 const list = useTemplateRef('list')
 let eventSource = null
 
 const connect = () => {
+  close()
   eventSource = new EventSource(url.value)
 
   eventSource.onopen = () => {
@@ -43,11 +44,12 @@ const addMessage = event => {
   console.log(event.data)
   dataList.push(event.data)
   nextTick(() => {
-    list.value.scrollTop = list.value.scrollHeight
+    if (list.value) list.value.scrollTop = list.value.scrollHeight
   })
 }
 
-const close = () => eventSource.close()
+const close = () => eventSource?.close()
+onBeforeUnmount(close)
 </script>
 <style lang="less" scoped>
 .el-input {

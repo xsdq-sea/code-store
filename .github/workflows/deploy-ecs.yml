@@ -1,0 +1,45 @@
+name: Deploy to Alibaba Cloud ECS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-store-ecs
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run build-only -- --base /
+      - name: Publish frontend and Node services
+        env:
+          ECS_DEPLOY_KEY: ${{ secrets.ECS_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          test -n "$ECS_DEPLOY_KEY"
+          umask 077
+          ssh_files="$(mktemp -d)"
+          trap 'rm -rf -- "$ssh_files"' EXIT
+          printf '%s\n' "$ECS_DEPLOY_KEY" > "$ssh_files/key"
+          bash deploy/package.sh dist | ssh -T -i "$ssh_files/key" \
+            -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            -o UserKnownHostsFile="$GITHUB_WORKSPACE/deploy/ecs_known_hosts" \
+            -o ConnectTimeout=15 codestore-deploy@39.108.69.219 publish
+      - name: Verify published homepage
+        run: curl -fsS --max-time 15 --retry 3 https://demo.slowlyrich.cn/ | cmp - dist/index.html

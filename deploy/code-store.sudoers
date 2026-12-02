@@ -1,0 +1,1 @@
+codestore-deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart code-store@ws.service code-store@sse.service

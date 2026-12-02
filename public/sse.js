@@ -28,9 +28,11 @@ const server = http.createServer((req, res) => {
       const index = clients.indexOf(res)
       if (index !== -1) clients.splice(index, 1)
     })
+  } else {
+    res.writeHead(404).end()
   }
 })
 
-server.listen(3010, () => {
+server.listen(3010, '127.0.0.1', () => {
   console.log('启动成功')
 })

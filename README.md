@@ -45,33 +45,28 @@ npm run build
 npm run lint
 ```
 
-## GitHub Pages 自动部署
+## 阿里云部署
 
-站点地址：https://xsdq-sea.github.io/code-store/
+站点运行在阿里云 ECS，地址为 [demo.slowlyrich.cn](https://demo.slowlyrich.cn/)。
+前端使用 History 路由，例如 `/firstFrame`。Nginx 为前端路由返回 `index.html`，支持直接打开和刷新。
+Nginx 将 `/ws` 和 `/sse` 转发到由 systemd 管理的两个 Node 服务。两个服务只监听回环地址。
+部署包将前端和 Node 服务分开放置，Nginx 只读取前端目录。
 
-GitHub 仓库的 Settings → Pages → Source 使用 **GitHub Actions**。
-提交并推送到 `main` 后，`.github/workflows/deploy.yml` 会安装锁定依赖、构建 `dist`，
-再通过 GitHub 官方 Pages Actions 发布。也可以在 Actions 中手动运行
-**Deploy to GitHub Pages**。不需要提交 `dist`，也不需要配置个人访问令牌。
+启用后，推送到 `main` 会触发 GitHub Actions 的 **Deploy to Alibaba Cloud ECS**，也可手动运行。
+工作流使用 Node.js 24 和 `npm ci` 构建，通过 SSH 将部署包发送到 ECS。
+ECS 切换版本后检查两个 Node 服务，检查失败时恢复上一版。工作流还会核对公网首页。
+服务端配置和工作流位于 [`deploy/`](deploy/) 和 [`.github/workflows/deploy-ecs.yml`](.github/workflows/deploy-ecs.yml)。
 
-工作流使用 Node.js 24 和 `npm ci`。部署路径从 Pages 元数据自动获取，
-当前为 `/code-store/`；以后绑定自定义域名时会自动使用域名对应的路径。
-Vue Router 使用 hash 路由，例如 `/code-store/#/firstFrame`，支持直接访问和刷新。
+在仓库的 Settings → Secrets and variables → Actions 中配置 `ECS_DEPLOY_KEY`。
+对应公钥应添加到 ECS 的 `codestore-deploy` 用户，并使用 `restrict,command="/usr/local/libexec/code-store-publish"` 限制为发布命令。工作流通过 `deploy/ecs_known_hosts` 核验服务器身份。
 
-本地验证与部署一致的构建：
+本地生产构建仍使用 `build-only`，因为现有 `vue-tsc` 与 TypeScript 6 不兼容。
+运行开发服务器时，可在两个独立终端启动示例服务。
 
 ```sh
-npm run build-only -- --base /code-store/
-npm run preview -- --base /code-store/
+npm run build-only -- --base /
+node public/ws.js
+node public/sse.js
 ```
 
-当前 `npm run build` 中的类型检查存在旧版 `vue-tsc` / `@vue/tsconfig` 与
-TypeScript 6 的兼容问题，所以部署使用项目已有的 `build-only`，执行真实生产打包。
-这不代表类型检查已通过；类型工具升级需另行处理。
-
-GitHub Pages 仅托管静态前端。下载示例中的 `/api` 开发代理、WebSocket 和 SSE
-示例中的 localhost 服务，以及 Service Worker 的 `/api/submit` 请求，需要单独部署
-可供浏览器访问的后端；本次部署不包含这些服务。Service Worker 的测试读取接口由其自身模拟。
-
-未来使用自有域名时，在 Settings → Pages → Custom domain 中填写域名，
-并在域名服务商处配置对应 DNS。完成后重新运行部署即可，无需修改前端路径。
+下载示例仍依赖 Vite 的 `/api` 开发代理。Service Worker 在浏览器里模拟 `/api/test`，`/api/submit` 暂无服务端实现。

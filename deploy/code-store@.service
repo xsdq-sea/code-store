@@ -1,0 +1,19 @@
+[Unit]
+Description=Code Store demo service (%i)
+After=network.target
+
+[Service]
+User=codestore-deploy
+WorkingDirectory=/var/www/code-store/current/server
+ExecStart=/opt/toolbox/runtime/bin/node %i.js
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=5
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

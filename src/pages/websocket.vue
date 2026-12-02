@@ -10,7 +10,7 @@
       <el-button type="primary" @click="send('data')">发送</el-button>
       <el-button type="primary" @click="send('notice')">广播</el-button>
     </div>
-    <div style="margin-top: 16px; line-height: 1.5" v-html="log"></div>
+    <div style="margin-top: 16px; line-height: 1.5; white-space: pre-wrap">{{ log }}</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -22,7 +22,7 @@ const heartCheck = () => {
   interval = setInterval(() => {
     ws!.send(JSON.stringify({type: 'heart'}))
     let diff = +new Date() - socketTime
-    if (diff > 15000) window.ws!.close()
+    if (diff > 15000) ws?.close()
   }, 10000)
 }
 
@@ -32,7 +32,7 @@ const createWebSocket = (url: string) => {
   ws = new WebSocket(url)
   ws.onopen = () => {
     console.log('open')
-    log.value += `open --- ${new Date().toLocaleString()}<br/>`
+    log.value += `open --- ${new Date().toLocaleString()}\n`
     socketTime = +new Date()
     heartCheck()
   }
@@ -41,47 +41,57 @@ const createWebSocket = (url: string) => {
     let data = JSON.parse(event.data)
     if (data.type === 'heart') {
       console.log('收到心跳')
-      log.value += `heart --- ${new Date().toLocaleString()}<br/>`
+      log.value += `heart --- ${new Date().toLocaleString()}\n`
     } else if (data.type === 'data') {
       console.log(data.content)
-      log.value += `content --- ${data.content}<br/>`
+      log.value += `content --- ${data.content}\n`
     } else if (data.type === 'notice') {
-      log.value += `notice --- ${data.content}<br/>`
+      log.value += `notice --- ${data.content}\n`
     }
   }
   ws.onerror = () => {
     console.log('error')
-    log.value += `error --- ${new Date().toLocaleString()}<br/>`
+    log.value += `error --- ${new Date().toLocaleString()}\n`
     reconnect(url)
   }
   ws.onclose = () => {
     console.log('close')
-    log.value += `close --- ${new Date().toLocaleString()}<br/>`
+    clearInterval(interval)
+    log.value += `close --- ${new Date().toLocaleString()}\n`
     reconnect(url)
   }
 }
 
-let lockReconnect = false
+let reconnectTimer: number | undefined
 let manual = false
 const reconnect = (url: string) => {
-  if (lockReconnect || manual) return
+  if (reconnectTimer !== undefined || manual) return
   clearInterval(interval)
-  lockReconnect = true
-  setTimeout(() => {
+  reconnectTimer = window.setTimeout(() => {
+    reconnectTimer = undefined
     createWebSocket(url)
-    lockReconnect = false
   }, 5000)
 }
 
-const url = ref('ws://localhost:8081')
+const url = ref(import.meta.env.DEV ? 'ws://localhost:8081' : `${location.protocol === 'https:' ? 'wss:' : 'ws:'}//${location.host}/ws`)
 const connect = () => {
   if (!url.value) return Toast('请输入 WebSocket 地址!')
   if ('WebSocket' in window) {
+    if (ws && ws.readyState !== WebSocket.CLOSED) return
+    clearTimeout(reconnectTimer)
+    reconnectTimer = undefined
+    manual = false
     createWebSocket(url.value)
   }
 }
 
-const close = () => ws?.close()
+const close = () => {
+  manual = true
+  clearTimeout(reconnectTimer)
+  reconnectTimer = undefined
+  clearInterval(interval)
+  ws?.close()
+}
 
 const content = ref('')
 const send = (type: string) => {
@@ -91,10 +101,7 @@ const send = (type: string) => {
   content.value = ''
 }
 
-onBeforeUnmount(() => {
-  window.ws?.close()
-  manual = true
-})
+onBeforeUnmount(close)
 </script>
 <style lang="less" scoped>
 .el-input {

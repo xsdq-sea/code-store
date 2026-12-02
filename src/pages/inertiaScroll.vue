@@ -1,5 +1,5 @@
 <template>
-  <div class="chart">
+  <div class="chart" @wheel="scale">
     <div class="panel">
       <canvas class="main" ref="mainPanel" @mousedown="mousedownHandler"></canvas>
       <canvas class="price" ref="yPanel"></canvas>
@@ -147,10 +147,8 @@ const scale = (event: WheelEvent) => {
   itemWidth = Math.max(1, itemWidth)
   draw()
 }
-window.addEventListener('wheel', scale)
 
 onUnmounted(() => {
-  window.removeEventListener('wheel', scale)
   window.removeEventListener('resize', resize)
 })
 
