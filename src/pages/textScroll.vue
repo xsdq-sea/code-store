@@ -58,10 +58,10 @@ const changeSpeed = (val: number) => {
   }
 }
 .box {
-  width: 332px;
-  background-color: rgba(0, 0, 0, 0.8);
-  padding: 4px 16px;
-  border-radius: 4px;
+  width: min(332px, 100%);
+  background: #2d2357;
+  padding: 8px 16px;
+  border-radius: 8px;
   &.rtl {
     direction: rtl;
     .inner {

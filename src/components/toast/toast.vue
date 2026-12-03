@@ -24,8 +24,10 @@ defineExpose({showMessage})
   left: 50%;
   transform: translate(-50%, -50%);
   padding: 16px 24px;
-  border-radius: 8px;
-  background-color: #000000;
+  max-width: calc(100vw - 40px);
+  border-radius: 12px;
+  background: #282045;
+  box-shadow: 0 8px 30px #28204555;
   color: #fff;
   z-index: 9999;
   word-break: break-word;

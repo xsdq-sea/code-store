@@ -18,13 +18,16 @@ onMounted(() => {
 </script>
 <style lang="less" scoped>
 .outer {
-  width: 500px;
-  height: 400px;
-  background-color: black;
+  width: min(500px, 100%);
+  height: 330px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   .inner {
     height: 600px;
-    background-color: rgba(255, 0, 0, 0.4);
-    color: white;
+    padding: 16px;
+    background: linear-gradient(var(--accent-soft), var(--surface-soft));
+    color: var(--accent-strong);
   }
 }
 </style>

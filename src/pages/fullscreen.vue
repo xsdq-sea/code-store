@@ -20,19 +20,22 @@ const full = () => {
 </script>
 <style lang="less" scoped>
 .full-screen {
-  background-image: linear-gradient(to right bottom, white, rgba(0, 0, 0, 0.3));
-  width: 400px;
+  background: radial-gradient(circle at 70% 0%, #cbc0fc, transparent 70%), #ebe8fc;
+  width: min(540px, 100%);
   height: 300px;
-  border: 1px solid #ccc;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   position: relative;
+  &:fullscreen { border-radius: 0; }
   .tool {
     position: absolute;
     bottom: 0;
     left: 0;
     right: 0;
     text-align: right;
-    padding: 4px 16px;
-    background-color: rgba(0, 0, 0, 0.6);
+    padding: 9px 12px;
+    background: #21194833;
   }
 }
 </style>

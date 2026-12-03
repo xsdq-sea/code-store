@@ -83,7 +83,10 @@ const click = () => {}
   align-items: center;
 }
 .box {
-  height: 300px;
+  max-width: 100%;
+  height: clamp(150px, 40vw, 300px);
+  overflow: hidden;
+  border-radius: 10px;
   .image {
     height: 100%;
     width: 100%;
@@ -93,7 +96,7 @@ const click = () => {}
     position: absolute;
     bottom: 0;
     color: white;
-    background-color: rgba(0, 0, 0, 0.3);
+    background: #1d173cbb;
     text-align: center;
     left: 0;
     right: 0;

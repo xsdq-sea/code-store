@@ -1,14 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
+  <title>Web Component · Code Store</title>
   <style>
+    body {
+      margin: 0;
+      color: #181a31;
+      font: 14px/1.55 Inter, 'PingFang SC', system-ui, sans-serif;
+    }
     button {
-      margin-top: 40px;
+      min-height: 36px;
+      margin: 14px 5px 0 0;
+      padding: 5px 12px;
+      border: 1px solid #dcddeb;
+      border-radius: 8px;
+      background: #fff;
+      color: #4832ad;
+      font: inherit;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #eeebff;
     }
   </style>
 </head>
@@ -27,28 +43,29 @@
       :host {
         display: flex;
         align-items: center;
-        width: 450px;
-        height: 180px;
-        background-color: #d4d4d4;
-        border: 1px solid #d5d5d5;
-        box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.1);
-        border-radius: 3px;
+        box-sizing: border-box;
+        width: min(460px, 100%);
+        min-height: 165px;
+        gap: 14px;
+        background: #f7f5ff;
+        border: 1px solid #e3def5;
+        border-radius: 12px;
         overflow: hidden;
-        padding: 10px;
-        font-family: 'Poppins', sans-serif;
+        padding: 13px;
+        font-family: inherit;
       }
 
       .image {
         flex: 0 0 auto;
-        width: 177px;
-        height: 155px;
-        vertical-align: middle;
-        border-radius: 5px;
+        width: min(43%, 155px);
+        aspect-ratio: 1;
+        object-fit: cover;
+        border-radius: 8px;
       }
 
       .container {
-        padding: 20px;
-        height: 160px;
+        min-width: 0;
+        overflow-wrap: anywhere;
       }
 
       .container>.name {
@@ -68,9 +85,13 @@
       }
 
       .container>.button {
-        padding: 10px 25px;
+        padding: 8px 16px;
         font-size: 12px;
-        border-radius: 5px;
+        border: 0;
+        border-radius: 7px;
+        background: #5943c9;
+        color: white;
+        cursor: pointer;
         text-transform: uppercase;
       }
     </style>

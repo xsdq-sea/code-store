@@ -97,7 +97,7 @@ const draw = () => {
   clearPanel(xCtx!, xPanel.value!)
   clearPanel(yCtx!, yPanel.value!)
   mainCtx!.beginPath()
-  mainCtx!.strokeStyle = 'blue'
+  mainCtx!.strokeStyle = '#5943c9'
   mainCtx!.lineWidth = 2 * ratio
 
   getCurrDataList().forEach((item, index) => {
@@ -107,8 +107,8 @@ const draw = () => {
     else mainCtx!.lineTo(x, y)
   })
 
-  xCtx!.fillStyle = 'blue'
-  xCtx!.font = '24px Arial'
+  xCtx!.fillStyle = '#5d6179'
+  xCtx!.font = `${12 * ratio}px system-ui`
   xCtx!.textBaseline = 'middle'
   xCtx!.textAlign = 'center'
 
@@ -121,8 +121,8 @@ const draw = () => {
     index += marginCount
   }
 
-  yCtx!.font = '24px Arial'
-  yCtx!.fillStyle = 'blue'
+  yCtx!.font = `${12 * ratio}px system-ui`
+  yCtx!.fillStyle = '#5d6179'
   yCtx!.textAlign = 'center'
   let startY = padding.top
   while (startY <= yPanel.value!.offsetHeight) {
@@ -209,27 +209,34 @@ const stopKinetic = () => {
 <style scoped lang="less">
 .chart {
   width: 100%;
-  border: 1px solid #ccc;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-soft);
 }
 .panel {
   width: 100%;
-  height: 700px;
-
+  height: clamp(320px, 60vh, 590px);
   display: flex;
   .main {
     flex: 1;
     height: 100%;
     min-width: 0;
+    background-color: var(--surface);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 40px;
+    background-position: 0 30px;
   }
   .price {
-    border-left: 1px solid #ccc;
-    width: 50px;
+    border-left: 1px solid var(--line);
+    width: 64px;
     height: 100%;
   }
 }
 .index {
-  border-top: 1px solid #ccc;
+  display: block;
+  border-top: 1px solid var(--line);
   width: 100%;
-  height: 30px;
+  height: 34px;
 }
 </style>

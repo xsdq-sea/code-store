@@ -1,16 +1,16 @@
 <template>
   <div>
-    <div>
-      <el-input v-model.trim="url" placeholder="socket地址"></el-input>
+    <div class="demo-actions">
+      <el-input v-model.trim="url" aria-label="WebSocket 地址" placeholder="WebSocket 地址"></el-input>
       <el-button type="primary" @click="connect">连接</el-button>
-      <el-button type="primary" @click="close">断开</el-button>
+      <el-button @click="close">断开</el-button>
     </div>
-    <div style="margin-top: 16px">
-      <el-input v-model.trim="content"></el-input>
+    <div class="demo-actions">
+      <el-input v-model.trim="content" placeholder="输入消息" aria-label="消息内容"></el-input>
       <el-button type="primary" @click="send('data')">发送</el-button>
-      <el-button type="primary" @click="send('notice')">广播</el-button>
+      <el-button @click="send('notice')">广播</el-button>
     </div>
-    <div style="margin-top: 16px; line-height: 1.5; white-space: pre-wrap">{{ log }}</div>
+    <div class="demo-log" role="log">{{ log || '连接后在这里查看消息。' }}</div>
   </div>
 </template>
 <script setup lang="ts">
@@ -103,9 +103,3 @@ const send = (type: string) => {
 
 onBeforeUnmount(close)
 </script>
-<style lang="less" scoped>
-.el-input {
-  width: 500px;
-  margin-right: 16px;
-}
-</style>

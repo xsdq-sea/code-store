@@ -12,13 +12,13 @@
     :class="{vertical: direction === 2}"
     :style="{left: left + 'px', top: top + 'px'}"
   >
-    <span class="move" @mousedown="mousedown"></span>
+    <span class="move" title="拖动工具栏" @mousedown="mousedown">⠿</span>
     <div class="list">
       <slot>
         <div class="item">按</div>
         <div class="item">住</div>
-        <div class="item">红</div>
-        <div class="item">色</div>
+        <div class="item">手</div>
+        <div class="item">柄</div>
         <div class="item">部</div>
         <div class="item">分</div>
         <div class="item">拖</div>
@@ -39,8 +39,8 @@ const {defaultLeft, defaultTop} = defineProps({
 
 const direction = ref(1)
 const moveTools = ref(null)
-const left = ref(240)
-const top = ref(100)
+const left = ref(Math.min(280, Math.max(16, window.innerWidth - 320)))
+const top = ref(275)
 const isRtl = ref(false)
 
 watchEffect(() => {
@@ -76,8 +76,9 @@ const mousedown = () => {
   display: flex;
   gap: 8px;
   align-items: center;
-  background-color: white;
-  border-radius: 6px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.16);
   height: 40px;
   padding: 2px 8px;
@@ -97,13 +98,18 @@ const mousedown = () => {
     cursor: grab;
     width: 32px;
     height: 32px;
-    background-color: red;
+    display: grid;
+    place-items: center;
+    flex: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
   }
   .list {
     display: flex;
     align-items: center;
     overflow-x: auto;
-    max-width: 260px;
+    max-width: min(260px, calc(100vw - 64px));
     gap: 8px;
     &::-webkit-scrollbar {
       display: none;
@@ -112,7 +118,9 @@ const mousedown = () => {
       line-height: 32px;
       text-align: center;
       width: 32px;
-      border: 1px solid red;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
       flex-shrink: 0;
     }
   }

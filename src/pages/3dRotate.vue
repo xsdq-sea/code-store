@@ -5,18 +5,14 @@
         class="item"
         v-for="_ in 10"
         :key="_"
-        :style="{transform: `rotateY(${_ * 36}deg) translateZ(220px)`, backgroundColor: getColor()}"
+        :style="{transform: `rotateY(${_ * 36}deg) translateZ(var(--depth))`, backgroundColor: getColor(_)}"
       ></div>
     </div>
   </div>
 </template>
 <script setup lang="ts">
-const getColor = () => {
-  const red = Math.round(Math.random() * 255)
-  const green = Math.round(Math.random() * 255)
-  const blue = Math.round(Math.random() * 255)
-  return `rgb(${red}, ${green}, ${blue})`
-}
+const colors = ['#735bd7', '#446ed0', '#166e84', '#6374bc', '#9d4b91']
+const getColor = (index: number) => colors[index % colors.length]
 </script>
 <style lang="less" scoped>
 @keyframes rotate {
@@ -28,12 +24,16 @@ const getColor = () => {
   }
 }
 .container {
-  width: 460px;
+  --depth: clamp(90px, 23vw, 195px);
+  width: min(550px, 100%);
   height: 300px;
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 800;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(ellipse, #ede7ff, var(--surface-soft));
+  perspective: 800px;
 }
 .box {
   width: 120px;
@@ -48,6 +48,8 @@ const getColor = () => {
     top: 0;
     left: 0;
     backface-visibility: visible;
+    border-radius: 10px;
+    opacity: .83;
   }
 }
 </style>

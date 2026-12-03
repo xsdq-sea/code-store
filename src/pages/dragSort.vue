@@ -98,15 +98,18 @@ const dragoverH = (item: string, e: DragEvent): void => {
 </script>
 <style lang="less" scoped>
 ul.v {
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
   padding: 0;
   margin: 0;
-  width: 400px;
+  width: min(400px, 100%);
   li {
     line-height: 40px;
     text-align: center;
+    cursor: grab;
     &:nth-child(2n) {
-      background-color: rgba(0, 0, 0, 0.3);
+      background: var(--surface-soft);
     }
     &.target {
       position: relative;
@@ -117,7 +120,7 @@ ul.v {
         right: 0;
         bottom: -1px;
         height: 2px;
-        background: #409eff;
+        background: var(--accent);
       }
       &.front::after {
         top: -1px;
@@ -127,10 +130,12 @@ ul.v {
   }
 }
 ul.h {
-  border: 1px solid #ccc;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
   padding: 0;
-  margin: 40px 0 0;
-  width: 800px;
+  margin: 20px 0 0;
+  width: min(800px, 100%);
   :deep(.el-scrollbar__view) {
     display: flex;
     align-items: center;
@@ -141,6 +146,7 @@ ul.h {
     width: 80px;
     flex-shrink: 0;
     text-align: center;
+    cursor: grab;
     border-left: 1px solid #f3f3f3;
     border-right: 1px solid #f3f3f3;
     &.target {
@@ -152,7 +158,7 @@ ul.h {
         bottom: 0;
         right: -1px;
         width: 2px;
-        background: #409eff;
+        background: var(--accent);
       }
       &.front::after {
         left: -1px;

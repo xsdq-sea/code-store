@@ -97,16 +97,20 @@ onMounted(() => {
 </script>
 <style lang="less" scoped>
 .container {
-  height: calc(100vh - 48px);
+  height: clamp(340px, 58vh, 620px);
   position: relative;
   width: 100%;
-  border: 1px solid gray;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: radial-gradient(#d3cbe9 1px, transparent 1px) 0 0 / 16px 16px;
   overflow: hidden;
   .move-zoom-box {
     position: absolute;
-    width: 500px;
+    width: min(500px, 90%);
     height: 500px;
-    box-shadow: 0 2px 24px 0 rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--line);
+    background: var(--surface);
+    box-shadow: 0 8px 20px #21194822;
     border-radius: 8px;
     max-height: 100%;
     .header {

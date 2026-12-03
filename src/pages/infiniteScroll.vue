@@ -50,9 +50,10 @@ const play = () => {
   }
 }
 .box {
-  width: 1000px;
+  width: min(1000px, 100%);
   height: 200px;
-  border: 1px solid gray;
+  border: 1px solid var(--line);
+  border-radius: 10px;
   overflow: hidden;
   .content {
     display: inline-block;

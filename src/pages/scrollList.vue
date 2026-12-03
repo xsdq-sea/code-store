@@ -20,7 +20,7 @@ const vertical = ref(false)
 .scroll-list {
   width: 100%;
   &.vertical {
-    width: 300px;
+    width: min(300px, 100%);
     height: 552px;
     .list {
       flex-direction: column;
@@ -34,7 +34,11 @@ const vertical = ref(false)
     align-items: center;
     gap: 24px;
     .item {
-      border: 1px solid grey;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--accent-strong);
+      font-weight: 650;
       display: flex;
       align-items: center;
       justify-content: center;

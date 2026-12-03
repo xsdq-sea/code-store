@@ -37,9 +37,13 @@ onMounted(() => {
 <style lang="less" scoped>
 img,
 video {
-  width: 400px;
+  display: block;
+  width: min(480px, 100%);
+  border-radius: 10px;
 }
 canvas {
-  width: 400px;
+  display: block;
+  width: min(480px, 100%);
+  border-radius: 10px;
 }
 </style>

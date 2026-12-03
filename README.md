@@ -69,4 +69,5 @@ node public/ws.js
 node public/sse.js
 ```
 
-下载示例仍依赖 Vite 的 `/api` 开发代理。Service Worker 在浏览器里模拟 `/api/test`，`/api/submit` 暂无服务端实现。
+下载示例通过同一个 Node HTTP 服务的 `GET /api/demo/export` 导出演示 CSV。本地启动 `node public/sse.js` 后可体验。ECS 发布时需要加载包含该接口的 `deploy/demo.nginx.conf`。
+Service Worker 在浏览器里模拟 `/api/test`，`/api/submit` 暂无服务端实现。

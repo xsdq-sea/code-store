@@ -52,13 +52,15 @@ const scroll = () => {
 </script>
 <style lang="less" scoped>
 .scroll-fixed {
-  border: 1px solid gray;
-  width: 220px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  width: min(220px, 60%);
+  background: var(--surface-soft);
 }
 .content {
-  width: 100px;
-  margin-right: 16px;
-  border: 1px solid gray;
+  width: min(100px, 30%);
+  border: 1px solid var(--line);
+  border-radius: 10px;
 }
 .item {
   height: 32px;

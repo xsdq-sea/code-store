@@ -7,15 +7,59 @@
 @import './drawer.less';
 
 :root {
-  --primary-color: #2862ff;
+  --primary-color: #5943c9;
 }
 
+*, *::before, *::after { box-sizing: border-box; }
+
 body {
+  margin: 0;
+  color: #181a31;
+  background: #f7f8fc;
+  font: 14px/1.55 Inter, 'PingFang SC', system-ui, sans-serif;
+}
+.component-lab {
+  width: min(1050px, 100% - 36px);
+  margin: 40px auto;
+}
+.component-heading {
+  margin-bottom: 24px;
+  a { color: #4832ad; text-decoration: none; }
+  h1 { margin: 10px 0 5px; font-size: clamp(30px, 5vw, 46px); }
+  p { margin: 0; color: #5d6179; }
+}
+.component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  align-items: start;
+  gap: 14px;
+  section {
+    min-width: 0;
+    border: 1px solid #e3e5ef;
+    border-radius: 14px;
+    background: white;
+  }
+  h2 {
+    margin: 0;
+    padding: 13px 18px;
+    border-bottom: 1px solid #e3e5ef;
+    color: #4832ad;
+    font-size: 15px;
+  }
+}
+.component-controls {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
-  padding: 50px;
+  gap: 14px;
+  padding: 20px 18px;
+  > * { max-width: 100%; }
+  > .custom-button { margin: 0; }
+}
+button { font: inherit; }
+:where(a, button, input):focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
 }
 
 .multiple-selector {
@@ -28,7 +72,7 @@ body {
 
 .custom-button {
   background-color: transparent;
-  border: 1px solid gray;
+  border: 1px solid #dcddeb;
   height: 32px;
   padding: 0 16px;
   border-radius: 6px;
@@ -37,8 +81,8 @@ body {
     margin-left: 16px;
   }
   &.custom-button-primary {
-    background-color: #2862ff;
+    background-color: var(--primary-color);
     color: white;
-    border-color: #2862ff;
+    border-color: var(--primary-color);
   }
 }

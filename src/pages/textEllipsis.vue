@@ -120,21 +120,23 @@ const getEllipsisObj = (
 </script>
 <style lang="less" scoped>
 .left {
-  width: 500px;
+  width: min(520px, 100%);
   .el-input-number {
     margin-top: 8px;
   }
 }
 .text {
-  margin-left: 16px;
-  padding: 0 8px;
-  width: 500px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  width: min(520px, 100%);
   min-height: 40px;
-  background-color: rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
   line-height: 1.5;
   word-break: break-word;
   span {
-    color: #006482;
+    color: var(--accent-strong);
     cursor: pointer;
   }
 }

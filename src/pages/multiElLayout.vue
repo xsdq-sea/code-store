@@ -127,7 +127,7 @@ const layout = type => {
 <style lang="less" scoped>
 .multi-layout {
   width: 100%;
-  height: calc(100vh - 32px);
+  height: clamp(345px, 60vh, 700px);
   display: flex;
   flex-direction: column;
   .header {
@@ -138,7 +138,10 @@ const layout = type => {
   }
   .box {
     flex: 1;
-    border: 1px solid #333;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: radial-gradient(#d3cbe9 1px, transparent 1px) 0 0 / 16px 16px;
     position: relative;
     :deep(.item) {
       position: absolute;
@@ -176,7 +179,8 @@ const layout = type => {
       background-color: #f5f5f6;
     }
     &.active {
-      background-color: #01e0af;
+      background-color: var(--accent-soft);
+      color: var(--accent-strong);
     }
     .svg-icon {
       margin-right: 8px;
@@ -193,7 +197,8 @@ const layout = type => {
         background-color: #f5f5f6;
       }
       &.active {
-        background-color: #01e0af;
+        background-color: var(--accent-soft);
+      color: var(--accent-strong);
         border-radius: 4px;
       }
       & + .svg-icon {

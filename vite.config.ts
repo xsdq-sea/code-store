@@ -82,6 +82,7 @@ export default defineConfig({
     port: 8088,
     host: '0.0.0.0',
     proxy: {
+      '/api/demo/export': 'http://127.0.0.1:3010',
       '/api': {
         target: 'https://admin-system.brokersshow.com',
         changeOrigin: true

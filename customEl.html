@@ -1,16 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	<title>Document</title>
-	<style>
-
-	</style>
+	<link rel="icon" href="/icon.png" />
+	<title>自定义组件 · Code Store</title>
 </head>
 
 <body>
+	<main class="component-lab">
+		<header class="component-heading">
+			<a href="./">‹ 实验总览</a>
+			<h1>自定义组件</h1>
+			<p>拖动滑块、切换选项，或打开弹窗查看组件效果。</p>
+		</header>
+		<div class="component-grid">
+			<section><h2>滑块</h2><div id="slider-demos" class="component-controls"></div></section>
+			<section><h2>选择器</h2><div id="selector-demos" class="component-controls"></div></section>
+			<section><h2>单选与复选</h2><div id="choice-demos" class="component-controls"></div></section>
+			<section><h2>弹窗与抽屉</h2><div id="dialog-demos" class="component-controls"></div></section>
+		</div>
+	</main>
 	<script type="module" src="/src/custom-el/index.ts"></script>
 </body>
 

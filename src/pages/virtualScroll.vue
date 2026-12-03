@@ -47,14 +47,16 @@ const scrollHandler = () => {
 </script>
 <style lang="less" scoped>
 .list {
-  width: 400px;
-  height: 600px;
-  border: 1px solid gray;
+  width: min(400px, 100%);
+  height: min(600px, 60vh);
+  border: 1px solid var(--line);
+  border-radius: 10px;
   overflow-y: auto;
   .item {
     line-height: 40px;
     text-align: center;
-    border-bottom: 1px solid gray;
+    border-bottom: 1px solid var(--line);
+    &:nth-child(even) { background: var(--surface-soft); }
   }
 }
 .el-button {

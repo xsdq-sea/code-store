@@ -16,11 +16,15 @@ const input = () => {
 </script>
 <style lang="less" scoped>
 .input {
-  padding: 8px;
-  background-color: #f6f7f9;
+  width: min(440px, 100%);
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  &:focus-within { border-color: var(--accent); }
   line-height: 0;
   textarea {
-    width: 400px;
+    width: 100%;
     resize: none;
     background-color: transparent;
     border: none;
@@ -36,8 +40,7 @@ const input = () => {
 
 .copy {
   margin-top: 4px;
-  width: 400px;
-  background-color: #f6f7f9;
+  width: min(440px, 100%);
   line-height: 18px;
   font-size: 14px;
   padding: 0;

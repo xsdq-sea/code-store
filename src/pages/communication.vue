@@ -1,12 +1,12 @@
 <template>
   <div>
-    <p>
+    <p class="demo-actions">
       <el-input v-model.trim="content" placeholder="输入广播内容"></el-input>
       <el-button @click="broadcast">广播</el-button>
     </p>
-    <p>
-      <el-input v-model.trim="content2" placeholder=""></el-input>
-      <el-button @click="sharedWorker">shareWorker</el-button>
+    <p class="demo-actions">
+      <el-input v-model.trim="content2" placeholder="输入 Shared Worker 消息"></el-input>
+      <el-button @click="sharedWorker">发送到 Shared Worker</el-button>
     </p>
   </div>
 </template>
@@ -55,10 +55,3 @@ onBeforeUnmount(() => {
 })
 /******************** shareWorker ********************/
 </script>
-
-<style>
-.el-input {
-  width: 240px;
-  margin-right: 16px;
-}
-</style>

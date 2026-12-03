@@ -235,15 +235,20 @@ async function videoToFrame(
   video {
     width: 100%;
     height: 100%;
-    background-color: black;
+    border-radius: 8px;
+    background: #211c39;
     vertical-align: middle;
   }
   canvas {
     width: 500px;
-    background-color: rgb(243, 241, 241);
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface-soft);
   }
   .btns {
     display: flex;
+    flex-wrap: wrap;
     align-content: center;
     gap: 8px;
   }
@@ -252,7 +257,7 @@ async function videoToFrame(
   width: 130px;
   height: 73px;
   position: relative;
-  background-color: red;
+  margin-top: 7px;
   .frame-position {
     .time {
       //   display: none;
@@ -274,13 +279,13 @@ async function videoToFrame(
       bottom: 0;
       width: 1px;
       border-radius: 50%;
-      background-color: #00c0c8;
+      background-color: var(--accent);
 
       &::after {
         content: '';
         cursor: pointer;
         position: absolute;
-        border-top: 10px solid #00c0c8;
+        border-top: 10px solid var(--accent);
         border-left: 6px solid transparent;
         border-right: 6px solid transparent;
         top: 0;

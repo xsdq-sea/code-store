@@ -1,17 +1,17 @@
 <template>
   <div>
-    <div>
+    <div v-if="showAdd" class="demo-actions">
       <!-- 方式一 -->
       <el-button v-if="showAdd" @click="event.prompt()">添加到桌面</el-button>
       <!-- 方式二 -->
       <el-button v-if="showAdd" @click="prompt">添加到桌面</el-button>
     </div>
 
-    <div style="margin-top: 16px; display: flex; gap: 16px">
-      <el-input v-model.trim="content"></el-input>
+    <div class="demo-actions">
+      <el-input v-model.trim="content" aria-label="通知内容" placeholder="输入通知内容"></el-input>
       <el-button @click="notify">测试通知</el-button>
     </div>
-    <div style="margin-top: 16px">
+    <div class="demo-actions">
       <el-button @click="getData">请求API</el-button>
       <el-button @click="submit">离线请求</el-button>
     </div>

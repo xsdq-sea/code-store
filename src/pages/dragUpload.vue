@@ -22,17 +22,23 @@ const dropHandler = (event: DragEvent) => {
 <style lang="less" scoped>
 .box {
   position: relative;
-  width: 500px;
-  height: 300px;
-  background-color: rgb(248, 215, 215);
+  display: grid;
+  place-items: center;
+  width: min(560px, 100%);
+  height: 260px;
+  border: 2px dashed #c3b7f0;
+  border-radius: 12px;
+  background: #f7f4ff;
+  color: var(--accent-strong);
   p {
     position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    inset-inline: 12px;
+    margin: 0;
+    text-align: center;
   }
   :deep(img) {
-    height: 100%;
+    max-height: 240px;
+    object-fit: contain;
     position: relative;
     z-index: 1;
   }

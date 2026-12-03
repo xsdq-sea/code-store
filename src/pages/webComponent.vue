@@ -1,5 +1,5 @@
 <template>
-  <iframe :src="`${baseUrl}webComponent.html`"></iframe>
+  <iframe title="Web Component 演示" :src="`${baseUrl}webComponent.html`"></iframe>
 </template>
 <script setup lang="ts">
 const baseUrl = import.meta.env.BASE_URL
@@ -7,7 +7,10 @@ const baseUrl = import.meta.env.BASE_URL
 <style scoped>
 iframe {
   border: none;
-  width: 45%;
+  display: block;
+  width: min(640px, 100%);
+  background: #fff;
+  border-radius: 9px;
   height: 400px;
 }
 </style>

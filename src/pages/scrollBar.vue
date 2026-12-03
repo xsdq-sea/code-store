@@ -7,9 +7,11 @@
 <style lang="less" scoped>
 .scroll {
   height: 400px;
-  width: 200px;
+  width: min(290px, 100%);
   overflow-y: auto;
-  border: 1px solid #c3c3c3;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
   /* firefox 设置滚动条样式 */
   scrollbar-width: thin;
   scrollbar-color: rgba(133, 140, 150, 0.3) transparent;

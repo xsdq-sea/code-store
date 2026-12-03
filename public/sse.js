@@ -1,7 +1,30 @@
 const http = require('http')
 
 const clients = []
+const demoCsv = Buffer.from([
+  '\uFEFF编号,活动名称,展示次数,点击次数',
+  '1,春季推广,1200,68',
+  '2,新品发布,980,54',
+  '3,周末活动,760,31',
+  ''
+].join('\r\n'), 'utf8')
+
 const server = http.createServer((req, res) => {
+  if (req.url?.split('?', 1)[0] === '/api/demo/export') {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, {Allow: 'GET, HEAD'}).end()
+      return
+    }
+
+    res.writeHead(200, {
+      'Content-Type': 'text/csv; charset=utf-8',
+      'Content-Disposition': 'attachment; filename="demo-export.csv"',
+      'Content-Length': demoCsv.length
+    })
+    res.end(req.method === 'HEAD' ? undefined : demoCsv)
+    return
+  }
+
   if (req.url === '/sse') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',

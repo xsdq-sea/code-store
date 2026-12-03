@@ -15,23 +15,28 @@ import {CloseType} from './define.js'
 import {Radio} from './radio.js'
 import {RadioGroup} from './radioGroup.js'
 
-const svg = createIcon('arrow-down', {size: '24px', color: 'red'})
-document.body.appendChild(svg)
+const sliders = document.querySelector('#slider-demos')!
+const selectors = document.querySelector('#selector-demos')!
+const choices = document.querySelector('#choice-demos')!
+const dialogs = document.querySelector('#dialog-demos')!
+
+const svg = createIcon('arrow-down', {size: '20px', color: '#5943c9'})
+selectors.appendChild(svg)
 
 // 滑块
 const rangeSlider = new Slider({range: true})
 rangeSlider.value = [20, 30]
 rangeSlider.min = 10
 rangeSlider.max = 50
-document.body.appendChild(rangeSlider)
+sliders.appendChild(rangeSlider)
 
 const slider = new Slider()
 slider.min = 15
 slider.max = 30
 slider.value = 20
-document.body.appendChild(slider)
+sliders.appendChild(slider)
 
-document.body.appendChild(
+sliders.appendChild(
   new Slider({
     value: [20, 30],
     range: true,
@@ -41,7 +46,7 @@ document.body.appendChild(
     className: 'custom-slider'
   })
 )
-document.body.appendChild(
+sliders.appendChild(
   new Slider({
     value: 20,
     direction: SliderDirection.VERTICAL,
@@ -63,7 +68,7 @@ selector.addEventListener('change', e => {
   console.log((e as CustomEvent).detail)
   console.log(selector.value)
 })
-document.body.appendChild(selector)
+selectors.appendChild(selector)
 
 const mulSelector = new Selector({
   multiple: true,
@@ -82,7 +87,7 @@ mulSelector.addEventListener('change', e => {
   console.log((e as CustomEvent).detail)
   console.log(mulSelector.value)
 })
-document.body.appendChild(mulSelector)
+selectors.appendChild(mulSelector)
 
 // 百分比滑块;
 const percentSlider = new PercentSlider()
@@ -90,13 +95,13 @@ percentSlider.value = 20
 percentSlider.addEventListener('change', e => {
   console.log((e as CustomEvent).detail)
 })
-document.body.appendChild(percentSlider)
+sliders.appendChild(percentSlider)
 
 // 带输入框的范围滑块
 const rangeSlider2 = new RangeSlider()
 rangeSlider2.min = 1
 rangeSlider2.max = 52
-document.body.appendChild(rangeSlider2)
+sliders.appendChild(rangeSlider2)
 
 // 颜色选择器
 const trigger = document.createElement('div')
@@ -110,7 +115,7 @@ colorPicker.color = '#ba68c8'
 colorPicker.addEventListener('change', e => {
   console.log((e as CustomEvent).detail, colorPicker.color)
 })
-document.body.appendChild(colorPicker)
+selectors.appendChild(colorPicker)
 
 // 弹框
 const dialog = new Dialog({
@@ -130,18 +135,19 @@ dialog.body.innerHTML = `
 		`
 
 const dialogBtn = document.createElement('button')
+dialogBtn.className = 'custom-button custom-button-primary'
 dialogBtn.textContent = '打开对话框'
 dialogBtn.addEventListener('click', () => {
   dialog.open({title: '对话框1', cancelTxt: '取消1', confirmTxt: '确定1', top: '100px'})
 })
-document.body.appendChild(dialogBtn)
+dialogs.appendChild(dialogBtn)
 
 // 复选框
 const checkbox = new Checkbox({checked: true, label: '复选框'})
 checkbox.addEventListener('change', () => {
   console.log(checkbox.checked)
 })
-document.body.appendChild(checkbox)
+choices.appendChild(checkbox)
 
 // 复选框组
 const checkboxGroup = new CheckboxGroup({value: [1, 2, 4]})
@@ -154,14 +160,14 @@ checkboxGroup.items = [
 checkboxGroup.addEventListener('change', () => {
   console.log(checkboxGroup.value)
 })
-document.body.appendChild(checkboxGroup)
+choices.appendChild(checkboxGroup)
 
 // 单选按钮
 const radio = new Radio({checked: false, label: '单选框'})
 radio.addEventListener('change', () => {
   console.log(radio.checked)
 })
-document.body.appendChild(radio)
+choices.appendChild(radio)
 
 // 单选按钮组
 const radioGroup = new RadioGroup({value: 'c'})
@@ -174,10 +180,11 @@ radioGroup.items = [
 radioGroup.addEventListener('change', () => {
   console.log(radioGroup.value)
 })
-document.body.appendChild(radioGroup)
+choices.appendChild(radioGroup)
 
 // 消息确认框
 const msgBtn = document.createElement('button')
+msgBtn.className = 'custom-button'
 msgBtn.textContent = '消息确认框'
 msgBtn.addEventListener('click', () => {
   MessageBox.confirm('消息框内容', '提示', {
@@ -191,7 +198,7 @@ msgBtn.addEventListener('click', () => {
       console.log('点击了' + err)
     })
 })
-document.body.appendChild(msgBtn)
+dialogs.appendChild(msgBtn)
 
 // 抽屉
 const drawer = new Drawer({
@@ -200,8 +207,9 @@ const drawer = new Drawer({
 })
 
 const drawerBtn = document.createElement('button')
+drawerBtn.className = 'custom-button'
 drawerBtn.textContent = '打开抽屉'
 drawerBtn.addEventListener('click', () => {
   drawer.open()
 })
-document.body.appendChild(drawerBtn)
+dialogs.appendChild(drawerBtn)

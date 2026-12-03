@@ -1,6 +1,8 @@
 <template>
-  <el-input v-model="content"></el-input>
-  <el-button @click="send">发送</el-button>
+  <div class="demo-actions">
+    <el-input v-model="content" aria-label="消息内容" placeholder="输入消息"></el-input>
+    <el-button type="primary" @click="send">发送</el-button>
+  </div>
 </template>
 <script setup>
 const worker = new SharedWorker(`${import.meta.env.BASE_URL}sharedWorker.js?v=1`)
@@ -21,9 +23,3 @@ onBeforeUnmount(() => {
   worker.port.postMessage({type: 'remove'})
 })
 </script>
-<style lang="less" scoped>
-.el-input {
-  width: 240px;
-  margin-right: 16px;
-}
-</style>

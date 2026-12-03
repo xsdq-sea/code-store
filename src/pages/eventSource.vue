@@ -1,9 +1,12 @@
 <template>
   <div>
-    <el-input v-model="url"></el-input>
-    <el-button type="primary" @click="connect">连接</el-button>
-    <el-button type="primary" @click="close">断开</el-button>
-    <ul class="list" ref="list">
+    <div class="demo-actions">
+      <el-input v-model="url" aria-label="SSE 地址"></el-input>
+      <el-button type="primary" @click="connect">连接</el-button>
+      <el-button @click="close">断开</el-button>
+    </div>
+    <ul class="demo-log" ref="list" role="log">
+      <li v-if="!dataList.length">连接后在这里查看服务端消息。</li>
       <li v-for="(item, index) in dataList" :key="index">{{ item }}</li>
     </ul>
   </div>
@@ -51,18 +54,3 @@ const addMessage = event => {
 const close = () => eventSource?.close()
 onBeforeUnmount(close)
 </script>
-<style lang="less" scoped>
-.el-input {
-  width: 300px;
-  margin-right: 16px;
-}
-.list {
-  margin-top: 24px;
-  max-height: 600px;
-  overflow-y: auto;
-  li {
-    line-height: 24px;
-    font-size: 14px;
-  }
-}
-</style>

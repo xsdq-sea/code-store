@@ -22,9 +22,15 @@ const showLeft = ref(false)
 const showRight = ref(false)
 const isRtl = ref(false)
 
+const resizeObserver = new ResizeObserver(() => scroll(0))
+const mutationObserver = new MutationObserver(() => scroll(0))
 onMounted(() => {
-  new ResizeObserver(() => scroll(0)).observe(layer.value!)
-  new MutationObserver(() => scroll(0)).observe(layer.value!, {childList: true})
+  resizeObserver.observe(layer.value!)
+  mutationObserver.observe(layer.value!, {childList: true})
+})
+onBeforeUnmount(() => {
+  resizeObserver.disconnect()
+  mutationObserver.disconnect()
 })
 
 const wheelHandler = (e: WheelEvent) => {
@@ -32,6 +38,7 @@ const wheelHandler = (e: WheelEvent) => {
 }
 
 const scroll = (d: number) => {
+  if (!layer.value) return
   if (!props.vertical) {
     let b = isRtl.value ? -1 : 1
     let scrollLeft = layer.value!.scrollLeft + b * d * (layer.value!.offsetWidth + props.gap)
@@ -79,13 +86,15 @@ const scroll = (d: number) => {
 
   .arrow {
     position: absolute;
-    width: 50px;
-    height: 50px;
+    width: 38px;
+    height: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #fff;
-    box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+    background: var(--surface);
+    color: var(--accent-strong);
+    border: 1px solid var(--line);
+    box-shadow: 0 3px 10px #2420481a;
     border-radius: 50%;
     top: 50%;
     transform: translateY(-50%);

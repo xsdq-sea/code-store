@@ -42,14 +42,15 @@ const scrollHanlder = () => {
 </script>
 <style lang="less" scoped>
 .list {
-  width: 300px;
-  border: 1px solid #ccc;
+  width: min(420px, 100%);
+  border: 1px solid var(--line);
+  border-radius: 10px;
   height: auto;
   .item {
     line-height: 40px;
     padding-left: 16px;
     &:not(:last-child) {
-      border-bottom: 1px solid #ccc;
+      border-bottom: 1px solid var(--line);
     }
   }
   .loading {
