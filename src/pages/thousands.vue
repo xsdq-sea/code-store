@@ -7,6 +7,7 @@
 </template>
 <script setup lang="ts">
 const number = ref('0')
+// @demo-code thousands 10 typescript 为整数部分插入千位分隔符
 const result = computed(() => {
   let n = Number(number.value)
   if (!n && n !== 0) return
@@ -21,6 +22,7 @@ const result = computed(() => {
   }
   return sign + num + cents
 })
+// @end-demo-code
 
 const input = () => {
   number.value = number.value.replace(/[^0-9.-]|(?<=.)-|((^|(?<=-))0(?=\d))|(?<=\..*)\./g, '')

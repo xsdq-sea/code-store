@@ -15,6 +15,7 @@ wss.on('connection', ws => {
       return
     }
     if (!obj || typeof obj !== 'object') return
+    // @demo-code websocket 30 javascript 服务端响应心跳和广播消息
     if (obj.type === 'heart') {
       console.log('收到心跳')
       ws.send(JSON.stringify({type: 'heart'}))
@@ -28,6 +29,7 @@ wss.on('connection', ws => {
         }
       })
     }
+    // @end-demo-code
   })
 
   ws.on('close', () => {

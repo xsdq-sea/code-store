@@ -1,3 +1,4 @@
+// @demo-code sharedWorker 20 javascript 向其他连接的端口转发消息
 let ports = []
 self.onconnect = function (event) {
   console.log('连接成功')
@@ -26,3 +27,4 @@ self.onconnect = function (event) {
 
   port.postMessage('sharedWorker 已连接')
 }
+// @end-demo-code

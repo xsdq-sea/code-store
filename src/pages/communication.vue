@@ -12,6 +12,7 @@
 </template>
 <script setup lang="ts">
 /******************** 广播 ********************/
+// @demo-code communication 10 typescript 通过 BroadcastChannel 收发消息
 const channel = new BroadcastChannel('myChannel')
 channel.onmessage = event => {
   console.log(`收到广播消息："${event.data}"`)
@@ -24,6 +25,7 @@ const broadcast = () => {
   channel.postMessage(content.value)
   content.value = ''
 }
+// @end-demo-code
 /******************** 广播 ********************/
 
 /******************** shareWorker ********************/

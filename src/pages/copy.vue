@@ -8,6 +8,7 @@
 <script setup lang="ts">
 const str = ref('我是一段文字，快来复制我')
 const input = ref<HTMLInputElement | null>(null)
+// @demo-code copy 10 typescript 选择文本并写入剪贴板
 const copy = () => {
   input.value!.value = str.value
   if (navigator.userAgent.match(/(iPhone|iPod|iPad);?/i)) {
@@ -21,6 +22,7 @@ const copy = () => {
     document.execCommand('copy')
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 input {

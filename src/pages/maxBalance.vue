@@ -21,6 +21,7 @@ const createArray = () => {
 }
 
 const result = ref<string[]>([])
+// @demo-code maxBalance 10 typescript 按最大余额分配剩余份额
 const getPercentValue = (array: Array<number>, precision = 2) => {
   // 如果不是数字则赋值为0
   let arrayList = array.map(value => (isNaN(value) ? 0 : value))
@@ -61,6 +62,7 @@ const getPercentValue = (array: Array<number>, precision = 2) => {
   // 返回每项占比
   return integerList.map(value => (value / digits).toFixed(precision) + '%')
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 div {

@@ -48,6 +48,7 @@ watchEffect(() => {
   if (defaultTop) top.value = defaultTop
 })
 
+// @demo-code moveTools 10 javascript 拖动手柄并限制在视口内
 const mousedown = () => {
   window.getSelection().removeAllRanges()
   document.body.style.cursor = 'grab'
@@ -68,6 +69,7 @@ const mousedown = () => {
     document.onmouseup = null
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .move-tools {

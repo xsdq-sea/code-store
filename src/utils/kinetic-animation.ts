@@ -118,6 +118,7 @@ export class KineticAnimation {
       }
     }
 
+    // @demo-code inertiaScroll 30 typescript 计算松手速度和减速时长
     let resultSpeed = 0
     for (let i = 0; i < speedItems.length; ++i) {
       resultSpeed += (distanceItems[i] / totalDistance) * speedItems[i]
@@ -130,8 +131,10 @@ export class KineticAnimation {
     this._animationStartPosition = {position, time}
     this._speedPxPerMsec = resultSpeed
     this._durationMsecs = durationMSec(Math.abs(resultSpeed), this._dumpingCoeff)
+    // @end-demo-code
   }
 
+  // @demo-code inertiaScroll 40 typescript 按时间和阻尼计算惯性位置
   public getPosition(time: number): Coordinate {
     const startPosition = ensureNotNull(this._animationStartPosition)
     const durationMsecs = time - startPosition.time
@@ -149,4 +152,5 @@ export class KineticAnimation {
     const progress = time - startPosition.time
     return Math.min(progress, this._durationMsecs)
   }
+  // @end-demo-code
 }

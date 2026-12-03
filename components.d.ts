@@ -10,6 +10,7 @@ declare module '@vue/runtime-core' {
     Carousel: typeof import('./src/components/carousel/index.vue')['default']
     CarouselItem: typeof import('./src/components/carousel/carouselItem.vue')['default']
     ColorPicker: typeof import('./src/components/colorPicker.vue')['default']
+    DemoCode: typeof import('./src/components/DemoCode.vue')['default']
     ElButton: typeof import('element-plus/es')['ElButton']
     ElCheckbox: typeof import('element-plus/es')['ElCheckbox']
     ElForm: typeof import('element-plus/es')['ElForm']

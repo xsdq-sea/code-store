@@ -33,14 +33,17 @@ onMounted(() => {
 })
 
 const speed = ref(60)
+// @demo-code textScroll 10 typescript 用速度和文本宽度计算动画时长
 const changeSpeed = (val: number) => {
   const textWidth = text.value!.offsetWidth
   const innerWidth = inner.value!.offsetWidth
   const duration = (innerWidth + textWidth) / val
   inner.value!.style.animationDuration = duration + 's'
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
+// @demo-code textScroll 20 less 设定两个滚动方向
 @keyframes move {
   0% {
     transform: translate(300px);
@@ -57,6 +60,7 @@ const changeSpeed = (val: number) => {
     transform: translate(100%);
   }
 }
+// @end-demo-code
 .box {
   width: min(332px, 100%);
   background: #2d2357;

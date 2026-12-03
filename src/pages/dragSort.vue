@@ -50,6 +50,7 @@ const targetItem = ref<string | null>(null)
 const itemList = ref<HTMLElement[]>([])
 const front = ref<Boolean>(false)
 
+// @demo-code dragSort 10 typescript 从原位置移除并插入到目标处
 const dragstart = (item: string): void => {
   sourceItem.value = item
 }
@@ -63,6 +64,8 @@ const dragend = (type: number) => {
   dataList.value.splice(targetIndex, 0, sourceItem.value!)
   targetItem.value = null
 }
+// @end-demo-code
+// @demo-code dragSort 20 typescript 判断纵向插入位置
 const dragoverV = (item: string, e: DragEvent): void => {
   e.preventDefault()
   let {target, offsetY} = e
@@ -79,6 +82,7 @@ const dragoverV = (item: string, e: DragEvent): void => {
   }
 }
 
+// @end-demo-code
 const dragoverH = (item: string, e: DragEvent): void => {
   e.preventDefault()
   let {target, offsetX} = e

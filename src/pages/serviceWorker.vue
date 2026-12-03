@@ -18,12 +18,14 @@
   </div>
 </template>
 <script setup lang="ts">
+// @demo-code serviceWorker 10 typescript 注册 Service Worker
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker
     .register(`${import.meta.env.BASE_URL}sw.js?v=4`)
     .then(res => console.log('注册成功', res))
     .catch(err => console.log('注册失败', err))
 }
+// @end-demo-code
 
 /************************ 添加到桌面 start *************************/
 const showAdd = ref(false)

@@ -6,6 +6,7 @@
   </div>
 </template>
 <script setup lang="ts">
+// @demo-code firstFrame 10 typescript 将视频画面绘制到 Canvas
 const getVideoFirstFrame = (videoUrl: string) => {
   return new Promise(resolve => {
     const video = document.createElement('video')
@@ -23,6 +24,7 @@ const getVideoFirstFrame = (videoUrl: string) => {
     })
   })
 }
+// @end-demo-code
 
 const imgUrl = ref('')
 const video = ref<HTMLVideoElement | null>(null)

@@ -1,4 +1,7 @@
 import 'virtual:svg-icons-register'
+import {createApp} from 'vue'
+import DemoCode from '@/components/DemoCode.vue'
+import snippets from 'virtual:demo-code'
 import './css/index.less'
 import {Slider, SliderDirection} from './slider.js'
 import {Selector} from './selector.js'
@@ -19,6 +22,20 @@ const sliders = document.querySelector('#slider-demos')!
 const selectors = document.querySelector('#selector-demos')!
 const choices = document.querySelector('#choice-demos')!
 const dialogs = document.querySelector('#dialog-demos')!
+
+for (const [section, id] of [
+  [sliders, 'custom-sliders'],
+  [selectors, 'custom-selectors'],
+  [choices, 'custom-choices'],
+  [dialogs, 'custom-dialogs']
+] as const) {
+  const items = snippets[id]
+  if (!items) continue
+  const container = document.createElement('div')
+  container.className = 'component-code'
+  section.after(container)
+  createApp(DemoCode, {items}).mount(container)
+}
 
 const svg = createIcon('arrow-down', {size: '20px', color: '#5943c9'})
 selectors.appendChild(svg)

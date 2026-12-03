@@ -18,6 +18,7 @@ const box = ref<HTMLElement>()
 const lastScrollTop = ref(0)
 const fixedPosition = ref('')
 const space = 20
+// @demo-code scrollFixed 10 typescript 根据滚动方向调整吸附位置
 const scroll = () => {
   if (box.value!.offsetHeight < window.innerHeight - space) {
     box.value!.style.position = 'sticky'
@@ -49,6 +50,7 @@ const scroll = () => {
     }
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .scroll-fixed {

@@ -8,12 +8,15 @@ interface ExtendFunc extends Function {
   lastTime?: number
 }
 
+// @demo-code shake 10 typescript 防抖
 const shake = (fn: ExtendFunc, delay: number, ...args: any[]) => {
   if (fn.timer) clearTimeout(fn.timer)
   fn.timer = setTimeout(() => {
     fn(...args)
   }, delay)
 }
+// @end-demo-code
+// @demo-code shake 20 typescript 节流
 const throttle = (fn: ExtendFunc, delay: number, ...args: any[]) => {
   let now = +new Date()
   if (fn.timer) clearTimeout(fn.timer)
@@ -29,6 +32,7 @@ const throttle = (fn: ExtendFunc, delay: number, ...args: any[]) => {
     }, delay + fn.lastTime - now)
   }
 }
+// @end-demo-code
 const print = (str: string) => console.log(str)
 </script>
 <style lang="less" scoped>

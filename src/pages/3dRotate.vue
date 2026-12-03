@@ -1,5 +1,6 @@
 <template>
   <div class="container">
+    <!-- @demo-code 3dRotate 10 vue 沿圆周排列卡片 -->
     <div class="box">
       <div
         class="item"
@@ -8,6 +9,7 @@
         :style="{transform: `rotateY(${_ * 36}deg) translateZ(var(--depth))`, backgroundColor: getColor(_)}"
       ></div>
     </div>
+    <!-- @end-demo-code -->
   </div>
 </template>
 <script setup lang="ts">
@@ -15,6 +17,7 @@ const colors = ['#735bd7', '#446ed0', '#166e84', '#6374bc', '#9d4b91']
 const getColor = (index: number) => colors[index % colors.length]
 </script>
 <style lang="less" scoped>
+// @demo-code 3dRotate 20 less 驱动旋转动画
 @keyframes rotate {
   0% {
     transform: rotateX(-8deg) rotateY(0deg);
@@ -23,6 +26,7 @@ const getColor = (index: number) => colors[index % colors.length]
     transform: rotateX(-8deg) rotateY(360deg);
   }
 }
+// @end-demo-code
 .container {
   --depth: clamp(90px, 23vw, 195px);
   width: min(550px, 100%);

@@ -33,13 +33,13 @@ body {
   grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
   align-items: start;
   gap: 14px;
-  section {
+  > section {
     min-width: 0;
     border: 1px solid #e3e5ef;
     border-radius: 14px;
     background: white;
   }
-  h2 {
+  > section > h2 {
     margin: 0;
     padding: 13px 18px;
     border-bottom: 1px solid #e3e5ef;
@@ -55,6 +55,10 @@ body {
   padding: 20px 18px;
   > * { max-width: 100%; }
   > .custom-button { margin: 0; }
+}
+.component-code {
+  min-width: 0;
+  padding: 0 18px 18px;
 }
 button { font: inherit; }
 :where(a, button, input):focus-visible {

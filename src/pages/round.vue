@@ -18,6 +18,7 @@
 const place = ref(0)
 const decimal = ref(0)
 
+// @demo-code round 10 typescript 按指定位数进行四舍五入
 const toFixed = (num: number, n = 0) => {
   let unit = num < 0 ? '-' : ''
   let str = Math.abs(num).toString()
@@ -34,6 +35,7 @@ const toFixed = (num: number, n = 0) => {
   if (Number(nextNum) >= 5) number += Math.pow(10, -n)
   return unit + number.toFixed(n)
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .round {

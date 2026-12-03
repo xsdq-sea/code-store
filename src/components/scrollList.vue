@@ -37,6 +37,7 @@ const wheelHandler = (e: WheelEvent) => {
   if (props.canScroll) scroll(e.deltaY / Math.abs(e.deltaY))
 }
 
+// @demo-code scrollList 10 typescript 滚动一屏并更新两侧按钮
 const scroll = (d: number) => {
   if (!layer.value) return
   if (!props.vertical) {
@@ -55,6 +56,7 @@ const scroll = (d: number) => {
     showRight.value = scrollTop + layer.value!.offsetHeight < layer.value!.scrollHeight
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .scroll-list {

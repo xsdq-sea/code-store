@@ -16,6 +16,7 @@ onMounted(() => {
   header.style.cursor = 'move'
 
   const style = window.getComputedStyle(box)
+  // @demo-code moveZoom 10 javascript 按鼠标位移移动面板
   header.onmousedown = e => {
     let originX = e.clientX
     let originY = e.clientY
@@ -37,7 +38,9 @@ onMounted(() => {
       document.onmouseup = null
     }
   }
+  // @end-demo-code
 
+  // @demo-code moveZoom 20 javascript 按边角方向调整尺寸
   function resizeMousedown(type, e) {
     let originX = e.clientX
     let originY = e.clientY
@@ -68,6 +71,7 @@ onMounted(() => {
       document.onmouseup = null
     }
   }
+  // @end-demo-code
 
   const createDiv = (type, styles = {}) => {
     let div = document.createElement('div')

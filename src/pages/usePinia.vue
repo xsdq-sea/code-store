@@ -25,6 +25,7 @@ import {useCounterStore} from '@/store/counter'
 import {useUserStore} from '@/store/user'
 import {storeToRefs} from 'pinia'
 
+// @demo-code usePinia 10 typescript 调用并监听 Action
 const counter = useCounterStore()
 const increment = () => {
   counter.increment(1) // 使用action
@@ -40,7 +41,9 @@ counter.$onAction(({after, store, name, args, onError}) => {
     console.log(r)
   })
 })
+// @end-demo-code
 
+// @demo-code usePinia 20 typescript 读写 Store 并保留响应性
 const user = useUserStore()
 // const {name, hobbyList} = user // 解构后会失去响应性
 const {name, hobbyList} = storeToRefs(user) // 该方式不会失去响应性
@@ -54,6 +57,7 @@ const addHobby = () => {
   // hobbyList.value.push('打王者')
   // user.hobbyList.push('打王者')
   user.$patch(state => state.hobbyList.push('打王者'))
+// @end-demo-code
 }
 // 将整个state替换为新的对象
 const replaceAll = () => {

@@ -21,6 +21,7 @@ document.addEventListener('fullscreenchange', fullScreenChange)
 document.addEventListener('mozfullscreenchange', fullScreenChange)
 document.addEventListener('webkitfullscreenchange', fullScreenChange)
 document.addEventListener('MSFullscreenChange', fullScreenChange)
+// @demo-code fullscreen 10 typescript 进入和退出全屏
 export const fullScreen = (el: HTMLElement, cb: typeof callback) => {
   callback = cb
   if (!isFullScreen) requestFullScreen(el)
@@ -39,3 +40,4 @@ const exitFullScreen = () => {
   const requestMethod = d.exitFullscreen || d.webkitCancelFullScreen || d.mozCancelFullScreen || d.msExitFullscreen
   requestMethod.call(d)
 }
+// @end-demo-code

@@ -19,6 +19,7 @@ interface Component {
 const str = ref('我是原本的字符串，这里插入（）试试')
 const insertStr = ref('')
 const area = ref<Component | null>(null)
+// @demo-code insertStr 10 typescript 在选区插入文本并恢复光标
 const insert = () => {
   console.log(area.value)
   const textarea: HTMLTextAreaElement = area.value!.$el.querySelector('textarea')!
@@ -32,6 +33,7 @@ const insert = () => {
     textarea.setSelectionRange(newStart, newStart)
   })
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 p {

@@ -19,6 +19,7 @@ const dataList = reactive([])
 const list = useTemplateRef('list')
 let eventSource = null
 
+// @demo-code eventSource 10 javascript 连接 SSE 并监听消息
 const connect = () => {
   close()
   eventSource = new EventSource(url.value)
@@ -42,6 +43,7 @@ const connect = () => {
   */
   }
 }
+// @end-demo-code
 
 const addMessage = event => {
   console.log(event.data)

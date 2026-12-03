@@ -89,6 +89,7 @@ function msToTime(s: number) {
 }
 
 let timer: number | null
+// @demo-code videoDraw 10 typescript 将播放画面逐帧绘制到 Canvas
 const play = async () => {
   if (!video.value!.src) return
   await video.value!.play()
@@ -101,6 +102,7 @@ const pause = () => {
   timer && clearInterval(timer)
   video.value!.pause()
 }
+// @end-demo-code
 
 const exportVideo = async () => {
   isCancel = false
@@ -191,6 +193,7 @@ async function videoToFrame(
     mp4boxFile.start()
   }
 
+  // @demo-code videoDraw 20 typescript 将视频样本送入 WebCodecs 解码
   mp4boxFile.onSamples = (id, _user, samples) => {
     pendingSamples = samplesReceived += samples.length
     if (samplesReceived >= totalSamples) mp4boxFile.stop()
@@ -213,6 +216,7 @@ async function videoToFrame(
       }
     })
   }
+  // @end-demo-code
 
   mp4boxFile.onError = e => console.error('MP4Box 解析错误:', e)
 

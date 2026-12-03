@@ -153,6 +153,7 @@ onUnmounted(() => {
 })
 
 let mousedownX = 0
+// @demo-code inertiaScroll 10 typescript 记录拖动位置并在松手后启动惯性
 const mousedownHandler = (event: MouseEvent) => {
   stopKinetic()
   mousedownX = event.clientX
@@ -176,6 +177,7 @@ const mousemoveHandler = (event: MouseEvent) => {
   kinetic!.addPosition(currentX as Coordinate, performance.now())
   scroll(currentX)
 }
+// @end-demo-code
 
 const scroll = (currentX: number) => {
   const xDiff = currentX - mousedownX
@@ -185,6 +187,7 @@ const scroll = (currentX: number) => {
   draw()
 }
 
+// @demo-code inertiaScroll 20 typescript 按帧推进惯性并在结束时停止
 let rafId: number | null = null
 const startKinetic = () => {
   if (rafId) return
@@ -205,6 +208,7 @@ const stopKinetic = () => {
   }
   xOffset_prev.value = xOffset.value
 }
+// @end-demo-code
 </script>
 <style scoped lang="less">
 .chart {

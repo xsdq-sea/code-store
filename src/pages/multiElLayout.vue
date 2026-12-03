@@ -86,6 +86,7 @@ const layout = type => {
   show.value = false
   current.value = type
 
+  // @demo-code multiElLayout 10 javascript 计算各列布局并更新面板位置
   initialPosition = {x: 0, y: 0}
   let itemList = box.value.querySelectorAll('.item')
   let count = itemList.length
@@ -122,6 +123,7 @@ const layout = type => {
       }
     })
   }
+  // @end-demo-code
 }
 </script>
 <style lang="less" scoped>

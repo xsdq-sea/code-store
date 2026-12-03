@@ -15,6 +15,7 @@ const add = () => {
     markImg.value = res as string
   })
 }
+// @demo-code watermark 10 typescript 在 Canvas 上绘制水印
 const addWatermark = (url: string) => {
   return new Promise(resolve => {
     let canvas = document.createElement('canvas')
@@ -39,6 +40,7 @@ const addWatermark = (url: string) => {
     }
   })
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 img {

@@ -26,6 +26,7 @@ const callback = (type: number) => (s: number) => {
   return type
 }
 
+// @demo-code launchApp 10 typescript 用链接触发应用协议
 const launchAppWithTagA = (url: string) => {
   const tagA = document.createElement('a')
   tagA.setAttribute('href', url)
@@ -36,7 +37,9 @@ const launchAppWithTagA = (url: string) => {
     document.body.removeChild(tagA)
   }, 200)
 }
+// @end-demo-code
 
+// @demo-code launchApp 20 typescript 按浏览器环境选择唤起方式
 const isAndroidFirefox = isAndroid && detector.browser.name === 'firefox'
 const isAndroidQQ = isAndroid && detector.browser.name === 'qqbrowser'
 const isAndroidUC = isAndroid && detector.browser.name === 'uc'
@@ -58,4 +61,5 @@ if (inQQ || (inWeixin && isAndroid) || inWeibo || inLinkedin) {
     lanchApp._setTimeEvent()
   }
 } else openApp = (type: number) => lanchApp.open(config, callback(type))
+// @end-demo-code
 </script>

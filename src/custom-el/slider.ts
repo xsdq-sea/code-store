@@ -165,6 +165,7 @@ export class Slider extends HTMLElement {
           }
         } else this.setValue(value)
       } else {
+        // @demo-code custom-sliders 10 typescript 把手柄位置换算为滑块数值
         let left = ev.clientX - rect.left
         left = Math.max(0, Math.min(rect.width, left))
         const percent = left / rect.width
@@ -180,6 +181,7 @@ export class Slider extends HTMLElement {
             this.setValue([minVal, Math.max(value, minVal)])
           }
         } else this.setValue(value)
+        // @end-demo-code
       }
     }
     const onMouseUp = () => {

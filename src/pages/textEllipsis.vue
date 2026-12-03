@@ -1,143 +1,194 @@
 <template>
-  <div class="left">
+  <div class="ellipsis-demo">
     <el-input
+      v-model="inputTxt"
       type="textarea"
       resize="none"
       placeholder="请输入内容"
+      label="待省略的文本"
       :rows="8"
-      v-model="inputTxt"
-      @input="change"
-    ></el-input>
-    <div>
-      最多显示
-      <el-input-number v-model="rows" :min="1" :precision="0" @change="change"></el-input-number>
-      行
+    />
+    <div class="settings">
+      <div class="setting">
+        <label for="ellipsis-rows">行数上限</label>
+        <el-input-number id="ellipsis-rows" v-model="rows" :min="1" :precision="0" />
+      </div>
+      <div class="setting">
+        <label for="ellipsis-position">省略位置</label>
+        <el-select id="ellipsis-position" v-model="position">
+          <el-option label="开始" value="start" />
+          <el-option label="中间" value="middle" />
+          <el-option label="结束" value="end" />
+        </el-select>
+      </div>
     </div>
-    <div style="margin-top: 8px">
-      省略位置
-      <el-select v-model="position" @change="change">
-        <el-option label="开始" value="start"></el-option>
-        <el-option label="中间" value="middle"></el-option>
-        <el-option label="结束" value="end"></el-option>
-      </el-select>
+    <div class="text">
+      <div ref="previewBody" class="preview-body">
+        <div class="preview-text"><span>{{ expanded ? inputTxt : result }}</span><button
+          v-if="overflow"
+          class="ellipsis-action"
+          type="button"
+          :aria-expanded="expanded"
+          @click="expanded = !expanded"
+        >{{ expanded ? '收起' : '展开' }}</button></div>
+        <div ref="measure" class="preview-text preview-measure" aria-hidden="true"><span
+          ref="measureText"
+        ></span><button ref="measureAction" class="ellipsis-action" type="button" tabindex="-1">展开</button></div>
+      </div>
     </div>
-  </div>
-  <div ref="content" class="text">
-    {{ res }}
-    <span v-if="showAction" @click="expand = !expand">{{ expand ? '收起' : '展开' }}</span>
   </div>
 </template>
+
 <script setup lang="ts">
+import {onBeforeUnmount, onMounted, ref, watch} from 'vue'
+
+type Position = 'start' | 'middle' | 'end'
+
 const inputTxt = ref('')
-const rows = ref(3)
-const position = ref<'start' | 'middle' | 'end'>('end')
-const content = ref()
-
-const res = computed(() => {
-  if (expand.value) return inputTxt.value
-  return result.value
-})
-
-const showAction = ref(false)
-const expand = ref(false)
+const rows = ref<number | undefined>(3)
+const position = ref<Position>('end')
 const result = ref('')
+const expanded = ref(false)
+const overflow = ref(false)
+const previewBody = ref<HTMLDivElement>()
+const measure = ref<HTMLDivElement>()
+const measureText = ref<HTMLSpanElement>()
+const measureAction = ref<HTMLButtonElement>()
 
-const change = () => {
-  const obj = getEllipsisObj(content.value, inputTxt.value, rows.value, '展开', position.value)
-  showAction.value = obj.overflow
-  result.value = obj.text
+// @demo-code textEllipsis 10 typescript 按省略位置生成实际要显示的文本
+function truncate(characters: string[], kept: number, position: Position) {
+  if (position === 'start') return '…' + characters.slice(characters.length - kept).join('')
+  if (position === 'end') return characters.slice(0, kept).join('') + '…'
+
+  const head = Math.ceil(kept / 2)
+  const tail = kept - head
+  return characters.slice(0, head).join('') + '…' + characters.slice(characters.length - tail).join('')
 }
+// @end-demo-code
 
-const getEllipsisObj = (
-  el: HTMLElement,
-  text: string,
-  rows = 3,
-  expandText = '展开',
-  position: 'start' | 'middle' | 'end' = 'end'
-) => {
-  const px2num = (value: string) => parseFloat(value) || 0
+// @demo-code textEllipsis 20 typescript 在同宽的测量层里计算行数，并计入展开按钮
+function updatePreview() {
+  const box = measure.value
+  const textNode = measureText.value
+  const action = measureAction.value
+  if (!box || !textNode || !action || !box.clientWidth) return
 
-  const getEllipsisText = (el: HTMLElement, maxH: number): string => {
-    let tempText = position === 'end' ? text : [...text].reverse().join('')
-    let l = 0
-    let r = tempText.length
-    let res = 0
-
-    while (r - l > 1) {
-      const mid = Math.floor((l + r) / 2)
-      el.innerText = `...${tempText.slice(0, mid)} ${expandText}`
-      if (position === 'end') el.innerText = `${tempText.slice(0, mid)}... ${expandText}`
-      if (el.offsetHeight <= maxH) {
-        l = mid
-        res = mid
-      } else r = mid
-    }
-    if (position === 'end') return text.slice(0, res) + '...'
-    return '...' + text.slice(tempText.length - res, tempText.length)
+  const text = inputTxt.value
+  const maxHeight = Math.max(1, rows.value || 1) * parseFloat(getComputedStyle(box).lineHeight)
+  const fits = (candidate: string) => {
+    textNode.textContent = candidate
+    return box.getBoundingClientRect().height <= maxHeight + 0.5
   }
 
-  const getMiddleEllipsisText = (el: HTMLElement, maxH: number) => {
-    const middle = Math.floor((0 + text.length) / 2)
-    let l = [0, middle]
-    let r = [middle, text.length]
-    while (l[1] - l[0] > 1 || r[1] - r[0] > 1) {
-      const lm = Math.floor((l[0] + l[1]) / 2)
-      const rm = Math.ceil((r[0] + r[1]) / 2)
-      el.innerText = `${text.slice(0, lm)}......${text.slice(rm, text.length)} ${expandText}`
-      if (el.offsetHeight <= maxH) {
-        l = [lm, l[1]]
-        r = [r[0], rm]
-      } else {
-        l = [l[0], lm]
-        r = [rm, r[1]]
-      }
-    }
-    return `${text.slice(0, l[0])}......${text.slice(r[1], text.length)}`
+  action.hidden = true
+  overflow.value = !fits(text)
+  if (!overflow.value) {
+    result.value = text
+    expanded.value = false
+    return
   }
 
-  const div = document.createElement('div')
-  const styles = getComputedStyle(el)
-  Array.from(styles).forEach((name: any) => (div.style[name] = styles[name]))
-  div.style.position = 'fixed'
-  div.style.zIndex = '-99999'
-  div.style.top = '-99999px'
-  div.style.height = 'auto'
-  div.style.maxHeight = 'auto'
-  div.style.minHeight = 'auto'
-  div.innerText = text
-  document.body.appendChild(div)
-
-  const {lineHeight, paddingTop, paddingBottom} = div.style
-  const maxHeight = Number(rows) * px2num(lineHeight) + px2num(paddingTop) + px2num(paddingBottom)
-  let overflow = false
-  if (maxHeight < div.offsetHeight) {
-    text = position === 'middle' ? getMiddleEllipsisText(div, maxHeight) : getEllipsisText(div, maxHeight)
-    overflow = true
+  action.hidden = false
+  const characters = [...text]
+  let low = 0
+  let high = characters.length - 1
+  while (low < high) {
+    const mid = Math.ceil((low + high) / 2)
+    if (fits(truncate(characters, mid, position.value))) low = mid
+    else high = mid - 1
   }
-  document.body.removeChild(div)
-  return {overflow, text}
+  result.value = truncate(characters, low, position.value)
 }
+// @end-demo-code
+
+watch([inputTxt, rows, position], updatePreview, {flush: 'post'})
+let lastWidth = 0
+const observer = new ResizeObserver(([entry]) => {
+  const width = entry.contentRect.width
+  if (width === lastWidth) return
+  lastWidth = width
+  updatePreview()
+})
+onMounted(() => {
+  if (previewBody.value) observer.observe(previewBody.value)
+})
+onBeforeUnmount(() => observer.disconnect())
 </script>
+
 <style lang="less" scoped>
-.left {
+.ellipsis-demo {
   width: min(520px, 100%);
+}
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+.setting {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  label {
+    flex: none;
+  }
   .el-input-number {
-    margin-top: 8px;
+    width: 110px;
+    max-width: 100%;
+  }
+  .el-select {
+    width: 100px;
+    max-width: 100%;
   }
 }
 .text {
   margin-top: 14px;
   padding: 10px 12px;
-  width: min(520px, 100%);
   min-height: 40px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface-soft);
-  line-height: 1.5;
-  word-break: break-word;
-  span {
-    color: var(--accent-strong);
-    cursor: pointer;
+}
+.preview-body {
+  position: relative;
+}
+.preview-text {
+  line-height: 21px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.preview-measure {
+  position: absolute;
+  inset: 0 0 auto;
+  visibility: hidden;
+  pointer-events: none;
+}
+.ellipsis-action {
+  display: inline-block;
+  margin-inline-start: .35em;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-strong);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+  &[hidden] {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .settings {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 10px;
+  }
+  .setting {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
 }
 </style>

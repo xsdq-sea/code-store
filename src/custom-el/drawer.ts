@@ -123,6 +123,7 @@ export class Drawer extends HTMLElement {
       confirmBtn.textContent = options.confirmTxt
     }
   }
+  // @demo-code custom-dialogs 20 typescript 抽屉关闭动画
   close(type: CloseType = CloseType.CLOSE) {
     if (this.beforeClose) this.beforeClose(type, this.closeDrawer.bind(this))
     else this.closeDrawer()
@@ -133,5 +134,6 @@ export class Drawer extends HTMLElement {
       once: true
     })
   }
+  // @end-demo-code
 }
 customElements.define('custom-drawer', Drawer)

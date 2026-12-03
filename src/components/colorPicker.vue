@@ -211,6 +211,7 @@ const setSliderBarBg = () => {
   sliderBar.style.backgroundImage = `linear-gradient(to right, rgba(${rgbStr}, 0), rgb(${rgbStr}))`
 }
 
+// @demo-code colorSelect 10 javascript 选择颜色并回写颜色和透明度
 const clickColor = item => {
   currentColor.value = item
   alpha.value = 100
@@ -243,6 +244,7 @@ const confirm = close => {
 
   if (close) showPicker.value = false
 }
+// @end-demo-code
 
 const hex2rgb = hex => {
   let result = /^#?([a-fA-F\d]{2})([a-fA-F\d]{2})([a-fA-F\d]{2})$/i.exec(hex)

@@ -106,6 +106,7 @@
     </div>
   </template>
   <script>
+    // @demo-code webComponent 10 javascript 克隆模板并挂载 Shadow DOM
     class UserCard extends HTMLElement {
       constructor() {
         super()
@@ -122,6 +123,7 @@
 
         let shadow = this.attachShadow({ mode: 'open' }) // open 外部可访问，closed 外部不可访问
         shadow.appendChild(content)
+    // @end-demo-code
 
         // var image = document.createElement('img');
         // image.src = 'https://semantic-ui.com/images/avatar2/large/kristy.png';
@@ -150,6 +152,7 @@
       }
 
       // 需要监听的属性, 两种写法都可以
+      // @demo-code webComponent 20 javascript 属性变化时更新组件内容
       static observedAttributes = ['name']
       // static get observedAttributes() {
       //   return ['name']
@@ -162,6 +165,7 @@
           nameEl.textContent = newValue
         }
       }
+      // @end-demo-code
 
       // 直接通过 对象.xxx 的方式修改值
       set email(newValue) {

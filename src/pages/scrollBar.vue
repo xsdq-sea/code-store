@@ -12,6 +12,7 @@
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface-soft);
+  // @demo-code scrollBar 10 less 自定义滚动条宽度和滑块
   /* firefox 设置滚动条样式 */
   scrollbar-width: thin;
   scrollbar-color: rgba(133, 140, 150, 0.3) transparent;
@@ -28,6 +29,7 @@
     border-radius: 10px;
     background-color: rgba(133, 140, 150, 0.3);
   }
+  // @end-demo-code
   .inner {
     height: 800px;
   }

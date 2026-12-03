@@ -8,6 +8,7 @@
 </template>
 <script setup lang="ts">
 import {ElScrollbar} from 'element-plus'
+import 'element-plus/es/components/scrollbar/style/css'
 
 const dataList = ref<number[]>([])
 for (let i = 161; i <= 200; i++) {
@@ -23,6 +24,7 @@ onMounted(() => {
   wrap.value = wrapEl
 })
 
+// @demo-code loadHistory 10 typescript 加载历史并保持原有滚动位置
 const loading = ref(false)
 const scrollHanlder = () => {
   if (wrap.value!.scrollTop < 100 && !loading.value) {
@@ -39,6 +41,7 @@ const scrollHanlder = () => {
     }, 1500)
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .list {

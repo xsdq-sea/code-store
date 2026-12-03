@@ -17,6 +17,7 @@ export class CheckboxGroup extends HTMLElement {
     if (className) this.classList.add(className)
     if (items) this.items = items
 
+    // @demo-code custom-choices 10 typescript 同步复选框组选中值
     this.addEventListener('change', e => {
       const checkbox = (e.target as HTMLElement).closest('custom-checkbox') as Checkbox
       const value = checkbox.value!
@@ -28,6 +29,7 @@ export class CheckboxGroup extends HTMLElement {
         if (index !== -1) this._value.splice(index, 1)
       }
     })
+    // @end-demo-code
   }
   set items(items: CheckboxItem[]) {
     this._items = items

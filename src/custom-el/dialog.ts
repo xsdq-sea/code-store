@@ -265,6 +265,7 @@ export class Dialog extends HTMLElement {
       width: '5px'
     })
   }
+  // @demo-code custom-dialogs 10 typescript 弹窗定位与关闭回调
   open(options?: {title?: string; cancelTxt?: string; confirmTxt?: string; top?: string}) {
     this.style.display = 'block'
     this.style.zIndex = ZIndexManager.next()
@@ -286,5 +287,6 @@ export class Dialog extends HTMLElement {
     if (this.beforeClose) this.beforeClose(type, () => (this.style.display = 'none'))
     else this.style.display = 'none'
   }
+  // @end-demo-code
 }
 customElements.define('custom-dialog', Dialog)

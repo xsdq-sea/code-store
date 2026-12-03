@@ -20,6 +20,7 @@ self.addEventListener('activate', event => {
 })
 
 // 拦截请求
+// @demo-code serviceWorker 20 javascript 拦截请求并提供离线回退
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url)
   if (url.origin !== BASE_URL.origin || !url.pathname.startsWith(BASE_URL.pathname)) return
@@ -39,7 +40,9 @@ self.addEventListener('fetch', event => {
     fetch(event.request).catch(() => caches.match(event.request).then(resp => resp || caches.match(OFFLINE_URL)))
   )
 })
+// @end-demo-code
 
+// @demo-code serviceWorker 30 javascript 接收离线请求并在同步时重发
 const offlineQueue = []
 self.addEventListener('message', event => {
   if (event.data.type === 'ADD_QUEUE') {
@@ -64,6 +67,7 @@ self.addEventListener('sync', event => {
     )
   }
 })
+// @end-demo-code
 
 // 推送通知
 // self.addEventListener('push', event => {

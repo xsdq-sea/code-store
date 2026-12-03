@@ -8,6 +8,7 @@ const outer = ref<HTMLElement | null>(null)
 const inner = ref<HTMLElement | null>(null)
 const scrollWidth = ref(0)
 
+// @demo-code scrollWidth 10 typescript 比较出现滚动条前后的宽度
 onMounted(() => {
   const innerWidth = inner.value!.offsetWidth
   outer.value!.style.overflowY = 'scroll'
@@ -15,6 +16,7 @@ onMounted(() => {
     scrollWidth.value = innerWidth - inner.value!.offsetWidth
   })
 })
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .outer {

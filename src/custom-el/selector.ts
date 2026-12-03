@@ -118,6 +118,7 @@ export class Selector extends HTMLElement {
       this.close()
     }
   }
+  // @demo-code custom-selectors 10 typescript 处理单选和多选
   select(value?: string | number) {
     if (this._multiple) {
       if (!Array.isArray(this._value)) return
@@ -132,6 +133,7 @@ export class Selector extends HTMLElement {
     this.updateUI()
     this.dispatchEvent(new CustomEvent('change', {detail: this._value}))
   }
+  // @end-demo-code
   updateUI() {
     if (!this._items?.length) return
     const itemsEl = this._list?.querySelectorAll('li')

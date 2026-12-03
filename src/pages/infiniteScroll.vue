@@ -22,6 +22,7 @@ onMounted(() => {
   }
 })
 
+// @demo-code infiniteScroll 10 typescript 复制图片以衔接循环
 const imgList = ref<string[]>([])
 const initData = (copy: boolean) => {
   for (let i = 1; i <= count.value; i++) {
@@ -30,6 +31,7 @@ const initData = (copy: boolean) => {
   }
   if (copy) imgList.value = [...imgList.value, ...imgList.value]
 }
+// @end-demo-code
 const pause = () => {
   content.value!.style.animationPlayState = 'paused'
 }
@@ -38,6 +40,7 @@ const play = () => {
 }
 </script>
 <style lang="less" scoped>
+// @demo-code infiniteScroll 20 less 滚动到后一组相同图片
 @keyframes scroll {
   0% {
     transform: translateX(0);
@@ -49,6 +52,7 @@ const play = () => {
     transform: translateX(-50%);
   }
 }
+// @end-demo-code
 .box {
   width: min(1000px, 100%);
   height: 200px;

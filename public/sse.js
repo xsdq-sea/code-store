@@ -10,6 +10,7 @@ const demoCsv = Buffer.from([
 ].join('\r\n'), 'utf8')
 
 const server = http.createServer((req, res) => {
+  // @demo-code downloadFile 20 javascript 把 CSV 作为附件发送
   if (req.url?.split('?', 1)[0] === '/api/demo/export') {
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, {Allow: 'GET, HEAD'}).end()
@@ -24,7 +25,9 @@ const server = http.createServer((req, res) => {
     res.end(req.method === 'HEAD' ? undefined : demoCsv)
     return
   }
+  // @end-demo-code
 
+  // @demo-code eventSource 20 javascript 以事件流格式持续发送事件
   if (req.url === '/sse') {
     res.writeHead(200, {
       'Content-Type': 'text/event-stream',
@@ -45,6 +48,7 @@ const server = http.createServer((req, res) => {
       // 自定义事件名，用\n分隔
       res.write(`event: clientCount\ndata: 目前有${clients.length}个客户端连接\n\n`)
     }, 3000)
+  // @end-demo-code
 
     req.on('close', () => {
       clearInterval(interval)

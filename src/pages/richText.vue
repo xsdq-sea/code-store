@@ -12,6 +12,7 @@ const showFallback = (event: Event) => {
 }
 const content =
   '<p>这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字</p><p><img src="https://img.trading.live/1d9cfe/0d4978/a4c68dd72a2b4956b4c26a234721371d.png?w=800&h=800" alt="" data-href="" style=""/></p><p>这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字</p><p><img src="https://img.trading.live/1d9cfe/0d4978/90fc5265532e4c80b069088251bd0447.gif?w=800&h=600" alt="" data-href="" style=""/></p><p>这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字</p><p><img src="https://img.trading.live/1d9cfe/0d4978/38b2c06e5249474c960d4d89016f6ec5.webp?w=300&h=300" alt="" data-href="" style=""/></p><p>这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字</p><p><img src="https://img.trading.live/1d9cfe/0d4978/67ab2fe9af834a16bfe14b09c2a92ed6.gif" alt="" data-href="" style=""/></p><p>这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字这是一段文字</p>'
+// @demo-code richText 10 typescript 按图片尺寸生成占位容器
 const htmlStr = computed(() => {
   return content.replace(/<img\s*src="([^"]*?)"[^>]*>/g, (match, $1) => {
     const arr = $1.split('?')
@@ -29,6 +30,7 @@ const htmlStr = computed(() => {
     return html
   })
 })
+// @end-demo-code
 const getUrlParam = (paramsStr: string, params: string) => {
   if (!paramsStr) return false
   var reg = new RegExp('(^|&)' + params + '=([^&]*)(&|$)')

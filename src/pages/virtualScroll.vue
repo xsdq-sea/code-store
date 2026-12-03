@@ -23,6 +23,7 @@ const addData = () => {
 
 onMounted(addData)
 
+// @demo-code virtualScroll 10 javascript 只渲染可见区附近的列表项
 const list = ref(null)
 const reserveCount = 8
 const itemHeight = 40
@@ -44,6 +45,7 @@ const scrollHandler = () => {
   topHeight.value = startIndex * itemHeight
   bottomHeight.value = (dataList.length - realDataList.value.length) * itemHeight - topHeight.value
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .list {

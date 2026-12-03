@@ -91,6 +91,7 @@
             <div class="demo-panel-bar"><span class="demo-indicator" aria-hidden="true"></span>演示区</div>
             <div class="demo-content" :class="'demo-' + demo.id"><component :is="Component" /></div>
           </section>
+          <DemoCode v-if="demoSnippets.length" :key="demo.id" :items="demoSnippets" />
         </template>
         <component :is="Component" v-else />
       </RouterView>
@@ -103,11 +104,14 @@ import {ArrowRight, Box, Close, Grid, Link, Menu, Search, TopRight} from '@eleme
 import {computed, onMounted, ref, watch} from 'vue'
 import {useRoute} from 'vue-router'
 import {catalog, categories} from '@/catalog'
+import DemoCode from '@/components/DemoCode.vue'
+import snippets from 'virtual:demo-code'
 
 const baseUrl = import.meta.env.BASE_URL
 const route = useRoute()
 const isHome = computed(() => route.name === 'home')
 const demo = computed(() => catalog.find(item => item.id === route.name))
+const demoSnippets = computed(() => (demo.value ? snippets[demo.value.id] : undefined) ?? [])
 const selectedCategory = computed(() => categories.find(category => category.id === route.query.category)?.id)
 const activeCategory = computed(() => categories.find(category => category.id === (demo.value?.category || selectedCategory.value)))
 const navQuery = ref('')

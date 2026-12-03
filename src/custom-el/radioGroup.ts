@@ -39,12 +39,14 @@ export class RadioGroup extends HTMLElement {
       this._radioList.push(radio)
     })
   }
+  // @demo-code custom-choices 20 typescript 更新单选组的选中项
   set value(value: string | number) {
     this._value = value
     this._radioList.forEach(radio => {
       radio.checked = this._value === radio.value
     })
   }
+  // @end-demo-code
 
   get value() {
     return this._value

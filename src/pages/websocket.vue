@@ -18,6 +18,7 @@ import Toast from '@/components/toast'
 
 let interval: number
 let socketTime: number = 0
+// @demo-code websocket 10 typescript 发送心跳并检测超时
 const heartCheck = () => {
   interval = setInterval(() => {
     ws!.send(JSON.stringify({type: 'heart'}))
@@ -25,8 +26,10 @@ const heartCheck = () => {
     if (diff > 15000) ws?.close()
   }, 10000)
 }
+// @end-demo-code
 
 const log = ref('')
+// @demo-code websocket 20 typescript 建立连接并处理收到的消息
 let ws: WebSocket | null = null
 const createWebSocket = (url: string) => {
   ws = new WebSocket(url)
@@ -61,6 +64,7 @@ const createWebSocket = (url: string) => {
     reconnect(url)
   }
 }
+// @end-demo-code
 
 let reconnectTimer: number | undefined
 let manual = false

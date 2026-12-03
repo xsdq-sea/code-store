@@ -4,6 +4,7 @@
   </div>
 </template>
 <script setup lang="ts">
+// @demo-code dragUpload 10 typescript 从拖放事件读取并预览图片
 const dragover = (event: DragEvent) => {
   event.preventDefault()
 }
@@ -18,6 +19,7 @@ const dropHandler = (event: DragEvent) => {
     box.appendChild(img)
   }
 }
+// @end-demo-code
 </script>
 <style lang="less" scoped>
 .box {

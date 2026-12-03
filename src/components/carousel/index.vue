@@ -67,6 +67,7 @@ const resize = async () => {
   calculateItemWidth()
 }
 
+// @demo-code carousel 10 typescript 按当前列数翻页并平移
 const translateX = () => {
   let offset = -(itemWidth.value + props.spacing) * leftCount.value + 'px'
   inner.value.style.transform = `translateX(${offset})`
@@ -95,6 +96,7 @@ const turnPage = (b: number) => {
   }
   translateX()
 }
+// @end-demo-code
 
 defineExpose({resize})
 </script>
